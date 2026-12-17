@@ -33,19 +33,26 @@ class MainActivity : AppCompatActivity() {
 
         ServerService.logCallback = { msg ->
             runOnUiThread {
-                tvLogs.append("$msg
-")
+                tvLogs.append("$msg\n")
                 updateStatusUI()
             }
         }
 
         btnToggleWeb.setOnClickListener {
-            val action = if (ServerService.isWebRunning) ServerService.ACTION_STOP_WEB else ServerService.ACTION_START_WEB
+            val action = if (ServerService.isWebRunning) {
+                ServerService.ACTION_STOP_WEB
+            } else {
+                ServerService.ACTION_START_WEB
+            }
             sendServiceCommand(action)
         }
 
         btnToggleDb.setOnClickListener {
-            val action = if (ServerService.isDbRunning) ServerService.ACTION_STOP_DB else ServerService.ACTION_START_DB
+            val action = if (ServerService.isDbRunning) {
+                ServerService.ACTION_STOP_DB
+            } else {
+                ServerService.ACTION_START_DB
+            }
             sendServiceCommand(action)
         }
 
@@ -64,24 +71,16 @@ class MainActivity : AppCompatActivity() {
     private fun showAboutDialog() {
         val email = getString(R.string.about_email)
         val arch = Build.SUPPORTED_ABIS.joinToString(", ")
+        val messageText = "Kidu Soft (MiniXAMPP)\n" +
+            "Version: 2.0\n\n" +
+            "A lightweight local Web & Database server (HTML, CSS, JS, AJAX, Bootstrap, PHP & MySQL) " +
+            "for 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) Android devices.\n\n" +
+            "Device ABI: $arch\n\n" +
+            "Contact Email:\n$email"
+
         AlertDialog.Builder(this)
             .setTitle("About Us - Kidu Soft")
-            .setMessage(
-                "Kidu Soft (MiniXAMPP)
-" +
-                "Version: 2.0
-
-" +
-                "A lightweight local Web & Database server (HTML, CSS, JS, AJAX, Bootstrap, PHP & MySQL) " +
-                "for 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) Android devices.
-
-" +
-                "Device ABI: $arch
-
-" +
-                "Contact Email:
-$email"
-            )
+            .setMessage(messageText)
             .setPositiveButton("OK", null)
             .setNeutralButton("Email Us") { _, _ ->
                 val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
